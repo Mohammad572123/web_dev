@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Superheros</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #845a26;
+      padding: 30px;
+      text-align: center;
+    }
+    h1 { color: #f78800; }
+    p { color: #555; }
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .card {
+      background: white;
+      border: 3px solid #f78800;
+      border-radius: 12px;
+      padding: 20px;
+      width: 200px;
+    }
+    .superhero-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+    .superhero-fact { color: #666; margin-top: 10px; font-size: 14px; }
+    button {
+      background: #f78800;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Superheros</h1>
+  <button onclick="showSuperheros()">Show Superheros!</button>
+  <div class="cards">
+    <div id="card1"></div>
+    <div id="card2"></div>
+    <div id="card3"></div>
+  </div>
+  <script>
+    class Superhero {
+
+      // TODO: Create a constructor that takes in a name and fact and sets them as properties of the class & create a describe method
+        constructor(name, fact) {
+          this.name = name;
+          this.fact = fact;
+        }
+
+    
+    }
+
+    function showSuperheros() {
+      let s1 = new Superhero("Spider-Man", "Can shoot webs from his hands");
+      let s2 = new Superhero("Batman", "Has a utility belt with various gadgets");
+      let s3 = new Superhero("Wonder Woman", "Is the Amazonian princess with super strength");
+      // TODO: Create two more superhero objects with different names and facts
+
+
+
+      document.getElementById("card1").innerHTML =
+        "<div class='card'><div class='superhero-name'>" + s1.name + "</div>" +
+        "<div class='superhero-fact'>" + s1.fact + "</div></div>";
+
+      // TODO: Update the innerHTML of card2 and card3 with the other two superhero objects
+        document.getElementById("card2").innerHTML =
+        "<div class='card'><div class='superhero-name'>" + s2.name + "</div>" +
+        "<div class='superhero-fact'>" + s2.fact + "</div></div>";
+
+      document.getElementById("card3").innerHTML =
+        "<div class='card'><div class='superhero-name'>" + s3.name + "</div>" +
+        "<div class='superhero-fact'>" + s3.fact + "</div></div>";
+    }
+  </script>
+</body>
+</html>
