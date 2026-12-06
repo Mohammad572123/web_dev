@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Magic Word Lab</title>
+
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+        <style>
+            body { background: lightyellow; }
+            h1, h3 { color: darkorange; }
+            .box { background: white; color: darkorange; }
+        </style>
+    </head>
+
+    <body>
+        <div class="container py-4">
+
+            <h1>My Magic Word Lab</h1>
+            <p>Discover JavaScript types, conversions, strings and errors!</p>
+
+            <!-- 1. Data Types -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>What Type Is It?</h3>
+                    <button class="btn btn-warning" onclick="checkTypes()">Reveal Types</button>
+                    <div id="typeResult" class="box p-3 mt-3 rounded">Click to reveal types!</div>
+                </div>
+            </div>
+
+            <!-- 2. Type Conversion -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Switch the Type</h3>
+                    <input id="numIn" class="form-control mb-2" placeholder="Enter a value (try 42)">
+
+                    <button class="btn btn-warning" onclick="toStr()">Turn into Text</button>
+                    <button class="btn btn-warning" onclick="toNum()">Turn into Number</button>
+
+                    <div id="convResult" class="box p-3 mt-3 rounded">Enter a value above!</div>
+                </div>
+            </div>
+
+            <!-- 3. Search and Replace -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Find and Swap a Word</h3>
+                    <input id="findW" class="form-control mb-2" placeholder="Word to find">
+                    <input id="swapW" class="form-control mb-2" placeholder="Replace with">
+
+                    <button class="btn btn-warning" onclick="doSearch()">Find It!</button>
+                    <button class="btn btn-warning" onclick="doReplace()">Swap It!</button>
+
+                    <div id="srResult" class="box p-3 mt-3 rounded">
+                        The dragon flew over the big castle.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Error Handling -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Catch the Mistake</h3>
+                    <input id="divIn" class="form-control mb-2" placeholder="Enter a number">
+
+                    <button class="btn btn-warning" onclick="trySafe()">Try It!</button>
+
+                    <div id="errResult" class="box p-3 mt-3 rounded">Try entering a number!</div>
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+            const sen = "The dragon flew over the big castle.";
+
+            // 1. Check data types
+            function checkTypes() {
+                let score = 42;
+                let name = "Alex";
+                let gameOver = true;
+
+                // TODO: Display the types of score, name, and gameOver in the typeResult div
+                document.getElementById("typeResult").innerText = `
+                    Score 42 — ${typeof score}
+                    Name Alex — ${typeof name}
+                    Game over — ${typeof gameOver}
+                `;
+            }
+
+
+            // 2. Convert to String
+            function toStr() {
+                const v = document.getElementById("numIn").value;
+
+                document.getElementById("convResult").innerText =
+                    `String('${v}') = ${String(v)} - ${typeof String(v)}`;
+            }
+
+            // 3. Convert to Number
+            // TODO: Complete the toNum function to convert the input value to a number and display the result
+            function toNum() {
+                const v = document.getElementById("numIn").value;
+
+                document.getElementById("convResult").innerText =
+                    `Number('${v}') = ${Number(v)} - ${typeof Number(v)}`;
+            }
+
+
+            // 4. Search for a word
+            // TODO: Complete the doSearch function to find the position of the word in the sentence and display the result
+            function doSearch() {
+                const w = document.getElementById("findW").value;
+                let index = sen.search(w);
+                document.getElementById("srResult").innerText =
+                index == -1 ? `Not found` : `Found it at Index ${index}`;
+
+            }
+
+            // 5. Replace a word
+            // TODO: Complete the doReplace function to replace the found word with the new word and display the result
+            function doReplace() {
+                const w = document.getElementById("findW").value;
+                const r = document.getElementById("swapW").value;
+                document.getElementById("srResult").innerText = sen.replace(w, r);
+
+                
+            }
+
+            // 6. Handle errors
+            function trySafe() {
+                try {
+                    let n = document.getElementById("divIn").value;
+                    n = Number(n);
+                    // TODO: Check if n is a number, otherwise throw an error.
+                    if (isNaN(n))
+                {throw new Error("It is not a number!");}
+
+
+                    document.getElementById("errResult").innerText = Number(n);
+
+                } catch (err) {
+                    document.getElementById("errResult").innerText = err.message;
+                }
+            }
+        </script>
+    </body>
+</html>
